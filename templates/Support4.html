@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AbdooStore - تتبع الطلب </title>
+    
+    <style>
+        /* ستحتاج إلى لصق تنسيق CSS في هذا المكان أو في ملف خارجي */
+        body { font-family: 'Arial', sans-serif; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 900px; margin: 50px auto; padding: 30px; background-color: #ffffff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); border-radius: 8px; }
+        .track-form { padding: 20px; border: 1px solid #e0e0e0; border-radius: 6px; }
+        input[type="text"] { width: 70%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #1a5a8a; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>الدعم: تتبع حالة الطلب</h1>
+        <p>
+            يرجى إدخال رقم الطلب الخاص بك لمعرفة حالته الحالية.
+        </p>
+
+        <div class="track-form">
+            <form id="tracking-form"> 
+                <label for="order-id">أدخل رقم الطلب أو رقم الفاتورة:</label><br>
+                <input type="text" id="order-id" name="order_id" required placeholder="مثال: #123456"><br>
+                
+                <button type="submit">تتبع الطلب</button>
+            </form>
+        </div>
+        
+        <div id="trackingResult" style="padding: 15px; margin-top: 20px; border-radius: 6px; border: 1px solid transparent; display: none;">
+            </div>
+
+        <h2>ملاحظات هامة:</h2>
+        <ul>
+            <li>للاستفسارات الطارئة، يرجى التواصل مع الدعم الفني فوراً.</li>
+        </ul>
+    </div>
+    
+    <script src="tracking.js"></script> 
+</body>
+</html>

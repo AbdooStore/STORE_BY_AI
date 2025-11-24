@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    {% load static %}
+     <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbdooStore - شحن الألعاب الرقمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'apple-touch-icon.png' %}">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon-16x16.png' %}">
+    
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+    
+    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#da532c">
+    
+    <style>
+        /* ===== CONFIG SECTION - Easy to modify ===== */
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #5855eb;
+            --secondary-color: #ec4899;
+            --accent-color: #10b981;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-light: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+        }
+
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            direction: rtl; 
+            text-align: right;
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 0; 
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            overflow: hidden; 
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ===== HEADER STYLES ===== */
+        .header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== MAIN CONTENT & GAME CARDS (التعديلات هنا) ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .games-section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .games-grid {
+            display: grid;
+            /* كان minmax(180px, 1fr)  */
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); 
+            gap: 20px; 
+            margin-bottom: 40px;
+        }
+        .game-card {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            cursor: pointer;
+            height: 100%; 
+        }
+
+        .game-cover {
+            width: 100%;
+            height: 150px; /* تصغير ارتفاع الصورة */
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+        }
+
+        .game-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover .game-cover img {
+            transform: scale(1.05);
+        }
+
+        .game-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .game-name {
+            font-size: 1rem; /* تصغير حجم الاسم */
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-align: center; /* توسيط الاسم */
+        }
+
+        .game-description {
+            color: var(--text-muted);
+            font-size: 0.8rem; /* تصغير الوصف */
+            margin-bottom: 15px;
+            flex-grow: 1; 
+            text-align: center;
+        }
+
+        .game-card .btn {
+            width: 100%;
+            margin-top: auto; 
+            font-size: 0.8rem; /* تصغير زر الشحن */
+            padding: 8px 15px;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .package-item {
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .package-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .package-item.selected {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .package-amount {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .package-price {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* ===== CART STYLES ===== */
+        .cart-modal .modal-content {
+            max-width: 600px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--bg-light);
+            border-radius: 8px;
+        }
+
+        /* ===== TOAST NOTIFICATIONS ===== */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            text-align: right;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: var(--success-color);
+        }
+
+        .toast.error {
+            background: var(--error-color);
+        }
+
+        .toast.warning {
+            background: var(--warning-color);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+           gap: 30px;
+           margin-bottom: 30px;
+           text-align: right;
+           /* 👈 **الحل:** تحديد اتجاه العرض من اليمين إلى اليسار */ 
+           direction: rtl;
+
+        }
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-align: right
+        }
+
+        .footer-section a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+/*===== Spinner & Button Pay =====*/
+.btn-pay {
+    position: relative;
+    /* التعديل لجعله أخضر ويمتد على العرض الكامل */
+    background-color: var(--success-color, #28a745); 
+    width: 100%; 
+    
+    display: flex; /* تم تغيير inline-flex إلى flex لبعض المتصفحات */
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px; /* زيادة التباعد قليلاً */
+    font-size: 1.1rem; /* زيادة حجم الخط قليلاً */
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-pay:hover {
+    background-color: #218838; /* لون أخضر أغمق عند التمرير */
+}
+
+.btn-pay:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* السبينر داخل الزر */
+.spinner {
+    border: 2px solid #f3f3f3; 
+    border-top: 2px solid #fff; 
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 1s linear infinite;
+    display: none; /* يظهر فقط عند الضغط */
+    margin-right: 8px; /* تم التعديل من margin-left ليناسب RTL */
+}
+
+/* * تم توحيد تعريف @keyframes spin هنا
+* التعريف القديم الثاني تم حذفه
+*/
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* ===== LOADING ANIMATION & ORDER HISTORY ===== */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    /* نستخدم الحركة الموحدة، مع تغيير السرعة إلى ease-in-out كما كان سابقاً */
+    animation: spin 1s ease-in-out infinite; 
+}
+
+/* ملاحظة: @keyframes spin المكرر في هذه المنطقة تم حذفه! */
+
+.order-item {
+    background: var(--bg-light);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.order-id {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.order-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-completed { 
+    background: var(--success-color);
+    color: white;
+}
+
+.status-pending {
+    background: var(--warning-color);
+    color: white;
+}
+
+/* أضف هذه القاعدة الجديدة */
+.form-input, .search-input {
+    /* التأكيد على أن الاتجاه داخل حقل الإدخال هو من اليمين لليسار */
+    direction: rtl;
+    /* التأكد من أن محاذاة النص هي لليمين */
+    text-align: right; 
+}
+
+/* ================================================= */
+/* ===== 🔑 NEW: LOGIN STATUS & POINTS STYLES (مُعدّل) ===== */
+/* ================================================= */
+
+/* تصميم زر تسجيل الدخول (loginLink) */
+#loginLink {
+    background-color: #4285F4;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    display: inline-flex; /* لضبط المحاذاة الداخلية */
+    align-items: center;
+    height: 40px; 
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#loginLink:hover {
+    background-color: #3367d6;
+    transform: translateY(-2px);
+}
+
+/* تصميم شاشة عرض النقاط (pointsDisplayHeader) */
+#pointsDisplayHeader.points-display-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    height: 40px; 
+    /* 🔑 هام: هذا يضمن أن العنصر لا يزال يأخذ مساحة حتى لو كان مخفياً */
+}
+
+.points-value {
+    font-size: 16px; 
+    font-weight: 700;
+    color: var(--warning-color); 
+    line-height: 1; 
+}
+
+.points-label {
+    font-size: 9px; 
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+/* تصميم زر القائمة (menuToggle) - الهمبرغر */
+#menuToggle.menu-button {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    font-size: 20px; 
+    cursor: pointer;
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 8px; 
+    transition: all 0.3s ease;
+    height: 40px;
+}
+
+#menuToggle.menu-button:hover {
+    background-color: var(--border-color);
+    transform: scale(1.05);
+}
+
+/* تعديل إضافي لضبط المسافة بين العناصر في header-actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* تقليل المسافة بين العناصر لـ 10 بكسل */
+}
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 480px) {
+
+    /* ... باقي الأكواد الخاصة بك ... */
+    
+    /* 🔑 إضافة: تعديل سلوك العناصر في شريط الإجراءات */
+    .header-actions {
+        /* هام: تأكد من أن العناصر كلها على سطر واحد على الموبايل */
+        flex-wrap: nowrap !important; 
+        /* تقليل المسافة لتوفير مساحة */
+        gap: 8px !important; 
+    }
+
+    /* 🔑 إضافة: تعديل حجم شاشة عرض النقاط على الجوال */
+    #pointsDisplayHeader.points-display-header {
+        padding: 4px 6px !important; /* تقليل التباعد الداخلي */
+        height: 35px !important; /* تقليل الارتفاع */
+    }
+
+    /* 🔑 إضافة: تعديل حجم خط النقاط على الجوال */
+    .points-value {
+        font-size: 14px !important;
+    }
+
+    .points-label {
+        font-size: 8px !important;
+    }
+
+    /* 🔑 إضافة: تعديل حجم زر الهمبرغر على الجوال */
+    #menuToggle.menu-button {
+        height: 35px !important;
+        padding: 6px 10px !important;
+        font-size: 18px !important;
+    }
+    
+    /* 🔑 إضافة: تعديل حجم زر تسجيل الدخول على الجوال */
+    #loginLink {
+        font-size: 14px !important;
+        padding: 8px 12px !important;
+        height: 35px !important;
+    }
+
+    /* سطرين للباقات */
+    .packages-grid {
+        grid-template-columns: repeat(2, minmax(140px, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    /* ضبط حجم الباقة عشان ما تتكسرش */
+    .package-item {
+        padding: 10px !important;
+    }
+
+    .package-amount {
+        font-size: 0.95rem !important;
+    }
+
+    .package-price {
+        font-size: 0.85rem !important;
+    }
+
+    /* الألعاب تفضل 2 صف */
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+
+    .game-cover {
+        height: 140px !important;
+    }
+
+    /* تعديل الـ modal */
+    .modal-content {
+        width: 95% !important;
+        padding: 20px !important;
+    }
+
+    /* زر تسجيل الدخول */
+    .search-container {
+        max-width: 200px !important;
+    }
+
+    .header-content {
+        gap: 10px !important;
+    }
+
+        .header-content {
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+    }
+
+    .search-container {
+        width: 100% !important;
+        order: 3 !important;
+        margin-top: 10px;
+    }
+
+    .header-actions {
+        gap: 8px !important;
+    }
+
+    .header .btn {
+        padding: 8px 14px !important;
+        font-size: 0.9rem !important;
+    }
+
+
+}
+
+
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <a href="#" class="logo" id="siteLogo">AbdooStore</a>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="ابحث عن لعبتك المفضلة..." id="searchInput">
+            </div>
+            
+        <div class="header-actions">
+    
+            <button class="cart-btn" onclick="openCart()">
+              🛒
+             <span class="cart-count">0</span>
+            </button>
+    
+            <div id="pointsDisplayHeader" class="points-display-header" style="display: none;">
+                <span id="headerPointsValue" class="points-value">0</span>
+                 <span class="points-label">نقطة</span>
+             </div>
+    
+             <a href="/accounts/google/login/" id="loginLink" class="login-button">
+               تسجيل الدخول
+             </a>
+    
+             <button id="menuToggle" class="menu-button" style="display: none;" title="القائمة">
+                  ☰
+            </button>
+    
+    </div>
+</header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>شحن الألعاب الرقمية</h1>
+            <p>اشحن ألعابك المفضلة بسرعة وأمان. أفضل الأسعار وأسرع التسليم في المنطقة</p>
+        </div>
+    </section>
+
+    <section class="games-section">
+        <div class="container">
+            <h2 class="section-title">الألعاب المتاحة</h2>
+            <div class="games-grid" id="gamesGrid">
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalGameName">اسم اللعبة</h3>
+                <button class="close-btn" onclick="closeModal('gameModal')">×</button>
+            </div>
+            
+            <div id="packageTypeSelection" style="margin-bottom: 25px;">
+                </div>
+            
+            <form id="topupForm">
+                <div class="form-group">
+                    <label class="form-label">معرف اللاعب (Player ID)</label>
+                    <input type="text" class="form-input" id="playerId" placeholder="أدخل معرف اللاعب" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">اختر منطقتك/سيرفر</label>
+                    <select class="form-input" id="serverSelect" onchange="changeServerAndCurrency(this.value)" required>
+                        <option value="">اختر المنطقة</option>
+                        <option value="middle-east">الشرق الأوسط (ريال سعودي SAR)</option>
+                        <option value="egypt">مصر (جنية مصري EGP)</option>
+                        <option value="europe">أوروبا (يورو أوربي EUR)</option>
+                        <option value="america">الأمريكتين (دولار أمريكي USD)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">اختر باقة الشحن</label>
+                    <div class="packages-grid" id="packagesGrid">
+                        </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    إضافة إلى السلة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal cart-modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">سلة التسوق</h3>
+                <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+            </div>
+            
+            <div id="cartItems">
+            </div>
+            
+            <div class="cart-total" id="cartTotal">
+                المجموع: 0.00 ريال
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-input" id="customerEmail" placeholder="أدخل بريدك الإلكتروني" required>
+            </div>
+            
+            <button id="checkoutWhatsappBtn" class="btn-pay" onclick="processPayment(event)">
+             إتمام الدفع
+            <span class="spinner" id="loadingSpinner"></span>
+            </button>
+
+
+        </div>
+    </div>
+   
+     <div id="orderHistoryModal" class="modal" onclick="if(event.target.id === 'orderHistoryModal') closeModal('orderHistoryModal')">
+         <div class="modal-content">
+             <span class="close-btn" onclick="closeModal('orderHistoryModal')">&times;</span>
+             <h3>📜 سجل الطلبات</h3> 
+             <div id="orderHistoryContent">
+                 </div>
+         </div>
+     </div>
+        
+      <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>خدماتنا</h3>
+                    <a href="Our Services1.html">شحن الألعاب</a>
+                    <a href="Our Services2.html">بطاقات الهدايا</a>
+                    <a href="Our Services3.html">العملات الرقمية</a>
+                    <a href="Our Services4.html">الاشتراكات</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الدعم</h3>
+                    <a href="Support1.html">مركز المساعدة</a>
+                    <a href="Support2.html">اتصل بنا</a>
+                    <a href="Support3.html">الأسئلة الشائعة</a>
+                    <a href="Support4.html">حالة الطلب</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الشركة</h3>
+                    <a href="The company1.html">من نحن</a>
+                    <a href="The company2.html">سياسة الخصوصية</a>
+                    <a href="The company3.html">شروط الاستخدام</a>
+                    <a href="The company4.html">سياسة الاسترداد</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <a href="https://www.facebook.com/share/15Xhjo5Ah2/">فيسبوك</a>
+                    <a href="https://x.com/Abdoo_store_gam?t=T-m4lbB2RmB6PzmTHxl5OA&s=09">تويتر</a>
+                    <a href="https://www.instagram.com/abdoo_store_gaming?igsh=MTk4enJ4NXloOHA3Yw==">إنستغرام</a>
+                    <a href="https://youtube.com/@abdoo_store_gaming?si=TgJM36Vrq-ytLT6h">يوتيوب</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AbdooStore. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // دالة مساعدة لتحويل السعر من نص "رقم ريال" إلى رقم عشري
+        function parsePrice(priceString) {
+            if (typeof priceString !== 'string') return 0;
+            const match = priceString.match(/(\d+(\.\d+)?)/);
+            return match ? parseFloat(match[0]) : 0;
+        }
+
+        // ===== CONFIGURATION SECTION (Updated with Currency Rates) =====
+        
+        // **جدول العملات وأسعار الصرف للمحاكاة (SAR هو الأساس 1)**
+             const EXCHANGE_RATES = {
+                'middle-east': { currency: 'ريال', code: 'SAR', rate: 1.0 },
+                'egypt': { currency: 'ج.م', code: 'EGP', rate: 12.5 },
+                'europe': { currency: '€', code: 'EUR', rate: 0.24 },
+                'america': { currency: '$', code: 'USD', rate: 0.27 }
+        };
+
+
+        // دالة تحويل السعر من سعر الأساس (SAR) إلى العملة الجديدة
+        function convertPrice(sarPrice, targetCode) {
+            const targetRegion = Object.keys(EXCHANGE_RATES).find(key => EXCHANGE_RATES[key].code === targetCode);
+            if (!targetRegion) return sarPrice; // العودة لسعر الأساس إذا لم يتم العثور على العملة
+
+            const targetRate = EXCHANGE_RATES[targetRegion].rate;
+            // التحويل من SAR إلى العملة المطلوبة
+            return sarPrice * targetRate;
+        }
+        
+        const CONFIG = {
+            siteName: 'AbdooStore',
+            currency: 'ريال', // العملة الافتراضية عند التحميل
+            currencyCode: 'SAR', // الكود الافتراضي
+            
+            games: [
+                {
+                    id: 'diablo-immortal',
+                    name: 'ديابلو (Diablo Immortal)',
+                    description: 'شحن الكرات الأبدية',
+                    icon: '😈',
+                    imageUrl: 'https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/8939caba-2c60-4aeb-bb20-d61b0458b178/d9ny8td-b7bda3cc-3c0c-4ce3-a15d-713517c5e54a.png', 
+                    // الأسعار هنا هي سعر الأساس بالريال السعودي (SAR)
+                    packages: [
+                        { amount: '60 كرة أبدية', price: parsePrice("4 ريال") },
+                        { amount: '300 + 20 كرة أبدية', price: parsePrice("19.5 ريال") },
+                        { amount: '600 + 50 كرة أبدية', price: parsePrice("38 ريال") },
+                        { amount: '1500 + 150 كرة أبدية', price: parsePrice("95 ريال") },
+                        { amount: '3000 + 450 كرة أبدية', price: parsePrice("192 ريال") },
+                        { amount: '6000 + 1200 كرة أبدية', price: parsePrice("376 ريال") }
+                    ]
+                },
+                {
+                    id: 'mobile-legends',
+                    name: 'موبايل ليجندز (Mobile Legends)',
+                    description: 'شحن Diamonds',
+                    icon: '⚔️',
+                    imageUrl: 'https://wallpaperaccess.com/full/4597747.jpg', 
+                    packages: [
+                        { amount: '74 Diamonds', price: parsePrice("6 ريال") },
+                        { amount: '296 Diamonds', price: parsePrice("23 ريال") },
+                        { amount: '674 + 67 Diamonds', price: parsePrice("57 ريال") },
+                        { amount: '1078 + 108 Diamonds', price: parsePrice("92 ريال") },
+                        { amount: '1337 + 134 Diamonds', price: parsePrice("115 ريال") },
+                        { amount: '4006 + 521 Diamonds', price: parsePrice("342 ريال") }
+                    ]
+                },
+                {
+                    id: 'punishing-gray-raven',
+                    name: 'Punishing: Gray Raven',
+                    description: 'شحن بطاقات قوز قزح',
+                    icon: '⚪',
+                    imageUrl: 'https://play-lh.googleusercontent.com/_txmINuo2GwvuGKFjVBpFxXMY_O8zdZGz3e8wTv53KG50VSaRxcF5HemmLD4r-onDg', 
+                    packages: [
+                        { amount: '5 بطاقات قوز قزح', price: parsePrice("5 ريال") },
+                        { amount: '28 بطاقة قوز قزح', price: parsePrice("20 ريال") }
+                    ]
+                },
+                {
+                    id: 'pubg-mobile',
+                    name: 'PUBG Mobile',
+                    description: 'شحن UC والعملات',
+                    icon: '🔫',
+                    imageUrl: 'https://www.pubgmobile.com/common/images/icon_logo.jpg', 
+                    packages: [
+                        { amount: '60 UC', price: parsePrice("4.5 ريال") },
+                        { amount: '300 + 25 UC', price: parsePrice("18 ريال") },
+                        { amount: '600 + 60 UC', price: parsePrice("37 ريال") },
+                        { amount: '1000 + 800 UC', price: parsePrice("87 ريال") },
+                        { amount: '3000 + 850 UC', price: parsePrice("173 ريال") },
+                        { amount: '7000 + 1100 UC', price: parsePrice("347 ريال") }
+                    ]
+                },
+                {
+                    id: 'fifa-mobile',
+                    name: 'FIFA Mobile',
+                    description: 'شحن FIFA Points أو Silver',
+                    icon: '⚽',
+                    imageUrl: 'https://cdn1.codashop.com/S/content/mobile/images/product-tiles/FCM25_R4_APPICON.png',
+                    // يتم تحديد السعر الأساسي بالريال السعودي، ثم تتم عملية التحويل لاحقًا
+                    packages: {
+                        'points': { 
+                            name: 'FIFA Points',
+                            data: [
+                                { amount: 'FIFA Points 40', price: parsePrice("1.99 ريال") },
+                                { amount: 'FIFA Points 100', price: parsePrice("3.99 ريال") },
+                                { amount: 'FIFA Points 520', price: parsePrice("19.99 ريال") },
+                                { amount: 'FIFA Points 1070', price: parsePrice("40.99 ريال") },
+                                { amount: 'FIFA Points 2200', price: parsePrice("85.99 ريال") }
+                            ]
+                        },
+                        'silver': { 
+                            name: 'FIFA Silver / فضة',
+                            data: [
+                                { amount: 'FIFA Silver 39', price: parsePrice("1.99 ريال") },
+                                { amount: 'FIFA Silver 99', price: parsePrice("3.99 ريال") },
+                                { amount: 'FIFA Silver 499', price: parsePrice("19.99 ريال") },
+                                { amount: 'FIFA Silver 999', price: parsePrice("40.99 ريال") },
+                                { amount: 'FIFA Silver 1999', price: parsePrice("85.99 ريال") }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 'cod-mobile',
+                    name: 'Call of Duty Mobile',
+                    description: 'شحن CP',
+                    icon: '🎯',
+                    imageUrl: 'https://gameeroid.com/wp-content/uploads/2024/11/unnamed.webp', 
+                    packages: [
+                        { amount: '80 CP', price: parsePrice("4 ريال") },
+                        { amount: '420 CP', price: parsePrice("18 ريال") }
+                    ]
+                },
+                {
+                    id: 'free-fire',
+                    name: 'Free Fire',
+                    description: 'شحن Diamonds',
+                    icon: '🔥',
+                    imageUrl: 'https://is2-ssl.mzstatic.com/image/thumb/Purple113/v4/41/93/9f/41939f97-f245-ad80-9909-5e0f8d1a4c51/AppIcon-1585851499-0-0-1x_U007emarketing-0-0-0-7-85-220.png/1024x1024bb.png', 
+                    packages: [
+                        { amount: '100 Diamonds', price: parsePrice("5 ريال") },
+                        { amount: '210 Diamonds', price: parsePrice("10 ريال") }
+                    ]
+                },
+                {
+                    id: 'super-sus',
+                    name: 'Super Sus',
+                    description: 'شحن Dimonds',
+                    icon: '🕵️',
+                    imageUrl: 'https://moddinggame.ir/wp-content/uploads/2023/11/iconSuperSusmoddinggame.ir_.webp', 
+                    packages: [
+                        { amount: '60 Dimonds', price: parsePrice("6 ريال") },
+                        { amount: '300 Dimonds', price: parsePrice("24 ريال") }
+                    ]
+                },
+                {
+                    id: 'watcher-of-realms',
+                    name: 'Watcher of Realms',
+                    description: 'شحن W-Gold',
+                    icon: '🏰',
+                    imageUrl: 'https://akmweb.youngjoygame.com/web/gms/image/59602e469f7b9a55d40ec8f400f87ce4.jpg', 
+                    packages: [
+                        { amount: '499 W-Gold', price: parsePrice("22 ريال") }
+                    ]
+                },
+                {
+                    id: 'strike-of-blood',
+                    name: 'Strike of Blood',
+                    description: 'شحن Gold',
+                    icon: '🩸',
+                    imageUrl: 'https://play-lh.googleusercontent.com/cKQyRLLDi4YerKbF_UP1YVxSc5boophg0B7_vaWpcTOHTSByHHt9ZBrJ55-RbbOA0Rw', 
+                    packages: [
+                        { amount: '300 + 20 Gold', price: parsePrice("13 ريال") }
+                    ]
+                },
+                {
+                    id: 'modern-strike-online',
+                    name: 'Modern Strike Online',
+                    description: 'شحن Voucher',
+                    icon: '💣',
+                    imageUrl: 'https://play-lh.googleusercontent.com/Ud1lAc0FoYLl_zv70-JHMVRHyuWAFOq4PpEKNevV_g5eyfYqRrc2kE-pC26XlSUitA', 
+                    packages: [
+                        { amount: '66 Voucher', price: parsePrice("5 ريال") },
+                        { amount: '330 Voucher', price: parsePrice("22 ريال") }
+                    ]
+                },
+                {
+                    id: 'captain-tsubasa',
+                    name: 'Captain Tsubasa',
+                    description: 'شحن Dreamballs',
+                    icon: '🥅',
+                    imageUrl: 'https://image.api.playstation.com/vulcan/ap/rnd/202007/0616/K2ESjZhWM6KRIEwEZV1mYEIr.png', 
+                    packages: [
+                        { amount: '1 Dreamballs', price: parsePrice("4 ريال") },
+                        { amount: '2 Dreamballs', price: parsePrice("30 ريال") }
+                    ]
+                },
+                {
+                    id: '8-ball-pool',
+                    name: '8 Ball Pool',
+                    description: 'شحن cash',
+                    icon: '🎱',
+                    imageUrl: 'https://www.fileeagle.com/data/2016/01/Free-8-Ball-Pool.png', 
+                    packages: [
+                        { amount: '20 cach', price: parsePrice("9 ريال") },
+                        { amount: '50 cach', price: parsePrice("21 ريال") }
+                    ]
+                },
+                {
+                    id: 'ludo-club',
+                    name: 'Ludo Club',
+                    description: 'شحن Cach Pack',
+                    icon: '🎲',
+                    imageUrl: 'https://freeappsforme.com/wp-content/uploads/2020/04/Ludo-Club-Fun-Dice-Game-logo-2048x2048.jpg', 
+                    packages: [
+                        { amount: '120 Cach Pack', price: parsePrice("5 ريال") },
+                        { amount: '250 Cach Pack', price: parsePrice("8 ريال") }
+                    ]
+                },
+                {
+                    id: 'asphalt-9',
+                    name: 'Asphalt 9',
+                    description: 'شحن tokens',
+                    icon: '🏎️',
+                    imageUrl: 'https://vignette.wikia.nocookie.net/asphalt/images/2/22/A9_1.0_icon.png/revision/latest?cb=20180420125431', 
+                    packages: [
+                        { amount: '40 tokens', price: parsePrice("4 ريال") },
+                        { amount: '105 tokens', price: parsePrice("10 ريال") }
+                    ]
+                },
+                {
+                    id: 'farlight-84',
+                    name: 'Firelight 84',
+                    description: 'شحن الجواهر',
+                    icon: '🚀',
+                    imageUrl: 'https://resource.appgamer.com/library/appgamer/740w/2023/farlight84header.webp', 
+                    packages: [
+                        { amount: '50 جوهرة', price: parsePrice("2 ريال") },
+                        { amount: '100 جوهرة', price: parsePrice("4 ريال") }
+                    ]
+                }
+            ]
+        };
+
+        function setupSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const gamesGrid = document.getElementById('gamesGrid');
+
+    searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+
+        const cards = gamesGrid.querySelectorAll('.game-card');
+
+        cards.forEach(card => {
+            const title = card.querySelector('.game-name').textContent.toLowerCase();
+            const desc = card.querySelector('.game-description').textContent.toLowerCase();
+
+            if (title.includes(query) || desc.includes(query)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+}
+
+
+        // ===== GLOBAL VARIABLES (Updated to store region/currency for cart) =====
+        let cart = [];
+        let currentGame = null;
+        let selectedPackage = null;
+        let selectedRegion = 'middle-east'; // الافتراضي هو الشرق الأوسط
+        let currentCurrencySymbol = CONFIG.currency;
+        let currentCurrencyCode = CONFIG.currencyCode;
+        let orderHistory = JSON.parse(localStorage.getItem('abdoostoreOrders') || '[]');
+
+        // ===== INITIALIZATION & LOCAL STORAGE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedCart = localStorage.getItem('abdoostoreCart');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                } catch (e) {
+                    console.error("Failed to parse cart from localStorage:", e);
+                    cart = [];
+                }
+            }
+            // ضبط العملة الافتراضية
+            const defaultRegion = EXCHANGE_RATES[selectedRegion];
+            currentCurrencySymbol = defaultRegion.currency;
+            currentCurrencyCode = defaultRegion.code;
+
+            initializeApp();
+        });
+
+        function initializeApp() {
+            document.getElementById('siteLogo').textContent = CONFIG.siteName;
+            document.title = CONFIG.siteName + ' - شحن الألعاب الرقمية';
+            
+            populateGamesGrid();
+            setupSearch();
+            updateCartCount();
+        }
+
+        function saveCart() {
+            localStorage.setItem('abdoostoreCart', JSON.stringify(cart));
+        }
+
+        function saveOrderHistory() {
+            localStorage.setItem('abdoostoreOrders', JSON.stringify(orderHistory));
+        }
+
+
+        // ===== GAME CARD & MODAL FUNCTIONS (No change) =====
+        function populateGamesGrid() {
+            const gamesGrid = document.getElementById('gamesGrid');
+            gamesGrid.innerHTML = '';
+
+            CONFIG.games.forEach(game => {
+                const gameCard = createGameCard(game);
+                gamesGrid.appendChild(gameCard);
+            });
+        }
+
+        function createGameCard(game) {
+            const card = document.createElement('div');
+            card.className = 'card game-card';
+            card.onclick = () => openGameModal(game);
+            
+            card.innerHTML = `
+                <div class="game-cover">
+                    <img src="${game.imageUrl}" alt="غلاف ${game.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/280x200?text=${game.icon}'">
+                </div>
+                <div class="game-info">
+                    <div class="game-name">${game.name}</div>
+                    <div class="game-description">${game.description}</div>
+                    <button class="btn btn-primary">شحن الآن</button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // ===== CURRENCY AND REGION HANDLER (NEW FUNCTION) =====
+        
+        // دالة يتم استدعاؤها عند تغيير اختيار السيرفر/المنطقة
+        function changeServerAndCurrency(region) {
+            selectedRegion = region;
+            const regionData = EXCHANGE_RATES[region];
+            
+            if (regionData) {
+                currentCurrencySymbol = regionData.currency;
+                currentCurrencyCode = regionData.code;
+            } else {
+                // حالة عدم الاختيار أو اختيار غير صحيح
+                currentCurrencySymbol = CONFIG.currency;
+                currentCurrencyCode = CONFIG.currencyCode;
+            }
+
+            // إعادة ملء الباقات لتحديث الأسعار بالعملة الجديدة
+            if (currentGame) {
+                let packagesToDisplay;
+                
+                if (currentGame.id === 'fifa-mobile' && typeof currentGame.packages === 'object') {
+                    // إذا كانت لعبة FIFA وتم اختيار نوع (نقاط/فضة)، نجد الباقات المختارة ونعيد ملأها
+                    const selectedTypeElement = document.querySelector('.package-type-item.selected');
+                    if (selectedTypeElement) {
+                        const typeKey = selectedTypeElement.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        packagesToDisplay = currentGame.packages[typeKey].data;
+                    } else {
+                        // إذا كانت FIFA ولم يتم اختيار النوع بعد، لا تفعل شيئًا سوى تحديث العملة
+                        return;
+                    }
+                } else {
+                    // للألعاب العادية، نستخدم مصفوفة الباقات مباشرة
+                    packagesToDisplay = currentGame.packages;
+                }
+                
+                if (Array.isArray(packagesToDisplay)) {
+                    populatePackages(packagesToDisplay);
+                }
+            }
+        }
+
+
+        // ===== MODAL & PACKAGES FUNCTIONS (Updated to use dynamic currency) =====
+        function openGameModal(game) {
+            currentGame = game;
+            selectedPackage = null;
+            
+            document.getElementById('modalGameName').textContent = game.name;
+            
+            const packageTypeSelectionDiv = document.getElementById('packageTypeSelection');
+            const packagesGridDiv = document.getElementById('packagesGrid');
+            const form = document.getElementById('topupForm');
+            const serverSelect = document.getElementById('serverSelect');
+            
+            form.reset();
+            packagesGridDiv.innerHTML = '';
+            
+            // 1. إعادة ضبط العملة بناءً على القيمة الافتراضية (الشرق الأوسط) أو القيمة المختارة سابقاً
+            serverSelect.value = selectedRegion;
+            changeServerAndCurrency(selectedRegion); // تحديث العملة مباشرة
+
+            // 2. التحقق من FIFA Mobile
+            if (game.id === 'fifa-mobile' && typeof game.packages === 'object' && !Array.isArray(game.packages)) {
+                packageTypeSelectionDiv.style.display = 'block';
+                packagesGridDiv.style.display = 'none'; 
+                populatePackageTypes(game.packages, packageTypeSelectionDiv);
+            } else {
+                packageTypeSelectionDiv.style.display = 'none';
+                packagesGridDiv.style.display = 'grid';
+                
+                if (Array.isArray(game.packages)) {
+                    // نمرر الباقات مباشرة للألعاب العادية
+                    populatePackages(game.packages); 
+                } else {
+                    packagesGridDiv.innerHTML = '<p style="color: var(--error-color); text-align: center;">خطأ في تحميل بيانات الباقات.</p>';
+                }
+            }
+            
+            document.getElementById('gameModal').style.display = 'block';
+        }
+
+
+        function populatePackages(packagesArray) {
+            const packagesGrid = document.getElementById('packagesGrid');
+            packagesGrid.innerHTML = '';
+            
+            document.querySelectorAll('#packagesGrid .package-item').forEach(item => item.classList.remove('selected'));
+            selectedPackage = null; 
+
+            if (!Array.isArray(packagesArray)) return;
+            
+            packagesArray.forEach((pkg) => {
+                // حساب السعر المحول بناءً على العملة المحددة حاليًا
+                const convertedPrice = convertPrice(pkg.price, currentCurrencyCode);
+                
+                const packageItem = document.createElement('div');
+                packageItem.className = 'package-item';
+                // تخزين السعر الأساسي والسعر المحول معًا
+                pkg.convertedPrice = convertedPrice;
+                pkg.currency = currentCurrencySymbol;
+                pkg.currencyCode = currentCurrencyCode;
+                pkg.region = selectedRegion;
+
+                packageItem.onclick = (event) => selectPackage(event.currentTarget, pkg);
+                
+                packageItem.innerHTML = `
+                    <div class="package-amount">${pkg.amount}</div>
+                    <div class="package-price">${convertedPrice.toFixed(2)} ${currentCurrencySymbol}</div>
+                `;
+                
+                packagesGrid.appendChild(packageItem);
+            });
+        }
+
+        function selectPackage(element, pkg) {
+            document.querySelectorAll('#packagesGrid .package-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            element.classList.add('selected');
+            
+            // تخزين الباقة المختارة بما في ذلك السعر المحول والعملة
+            selectedPackage = pkg;
+        }
+        
+        // ... (Functions populatePackageTypes, selectPackageType, closeModal remain the same) ...
+
+        // دالة 1: ملء خيارات النوع (Points/Silver)
+        function populatePackageTypes(packages, container) {
+            container.innerHTML = `
+                <label class="form-label">اختر نوع الشحن:</label>
+                <div class="packages-grid">
+                    ${Object.keys(packages).map(key => `
+                        <div class="package-item package-type-item" 
+                             onclick="selectPackageType('${key}', this)">
+                            <div class="package-amount">${packages[key].name}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">${key === 'points' ? 'شحن FIFA Points' : 'شحن FIFA Silver'}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // دالة 2: معالجة اختيار نوع الشحن وعرض الباقات
+        function selectPackageType(typeKey, element) {
+            document.querySelectorAll('.package-type-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            const packagesGridDiv = document.getElementById('packagesGrid');
+            packagesGridDiv.style.display = 'grid'; 
+            
+            const packageData = currentGame.packages[typeKey].data;
+            
+            populatePackages(packageData); 
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+// المتغيرات العامة (افتراضية، يجب أن تكون معرفة في أعلى ملفك)
+// let cart = JSON.parse(localStorage.getItem('abdoostoreCart')) || [];
+// let orderHistory = JSON.parse(localStorage.getItem('abdoostoreOrders')) || [];
+// const CONFIG = { currency: 'SAR', currencyCode: 'SAR' }; 
+
+// ===== CART HANDLING (Updated to use converted price) =====
+document.getElementById('topupForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    if (!selectedPackage) {
+        showToast('الرجاء اختيار باقة شحن أولاً.', 'error');
+        return;
+    }
+    
+    const playerId = document.getElementById('playerId').value;
+    const server = document.getElementById('serverSelect').value;
+    
+    let packageTypeInfo = '';
+    if (currentGame.id === 'fifa-mobile') {
+        const selectedTypeElement = document.querySelector('.package-type-item.selected');
+        if (selectedTypeElement) {
+            const typeText = selectedTypeElement.querySelector('.package-amount').textContent;
+            packageTypeInfo = ` (${typeText})`; 
+        }
+    }
+
+    const item = {
+        gameName: currentGame.name,
+        packageType: packageTypeInfo,
+        amount: selectedPackage.amount,
+        // نستخدم السعر المحول والعملة المحولة هنا
+        price: selectedPackage.convertedPrice, 
+        currency: selectedPackage.currency,
+        currencyCode: selectedPackage.currencyCode,
+        playerId: playerId,
+        server: server,
+        time: new Date().toLocaleString()
+    };
+    
+    cart.push(item);
+    saveCart();
+    updateCartCount();
+    closeModal('gameModal');
+    showToast('تمت إضافة الباقة إلى السلة!', 'success');
+});
+
+function updateCartCount() {
+    document.getElementById('cartCount').textContent = cart.length;
+}
+
+function openCart() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalDiv = document.getElementById('cartTotal');
+    cartItemsDiv.innerHTML = '';
+    
+    let total = 0;
+    // يتم حساب الإجمالي دائماً بعملة العنصر الأول في السلة لتبسيط عملية الدفع
+    const baseCurrency = cart.length > 0 ? cart[0].currency : CONFIG.currency;
+    
+    if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p style="text-align: center; color: var(--text-muted);">السلة فارغة حاليًا.</p>';
+    } else {
+        
+        // تحذير في حال وجود عملات مختلطة
+        const firstCurrencyCode = cart.length > 0 ? cart[0].currencyCode : null;
+        const mixedCurrencies = firstCurrencyCode && cart.some(item => item.currencyCode !== firstCurrencyCode);
+
+        if (mixedCurrencies) {
+            cartItemsDiv.innerHTML += `
+                <p style="color: var(--warning-color); font-size: 0.9rem; text-align: center; margin-bottom: 15px;">
+                    تحذير: سلتك تحتوي على عملات مختلطة! سيتم حساب الإجمالي النهائي بالعملة: ${baseCurrency}
+                </p>
+            `;
+        }
+
+        
+
+        cart.forEach((item, index) => {
+            // نجمع الأسعار المحولة
+            total += item.price; 
+            
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'cart-item';
+            itemDiv.innerHTML = `
+                <div>
+                    <strong>${item.gameName}${item.packageType}</strong><br>
+                    <span>${item.amount}</span>
+                    <small class="text-muted"> | ID: ${item.playerId}</small>
+                </div>
+                <div style="text-align: left;">
+                    ${item.price.toFixed(2)} ${item.currency}
+                    <button class="close-btn" style="font-size: 1.5rem; margin-right: 10px;" onclick="removeItemFromCart(${index})">
+                        ×
+                    </button>
+                </div>
+            `;
+            cartItemsDiv.appendChild(itemDiv);
+        });
+    }
+    
+    cartTotalDiv.textContent = `المجموع: ${total.toFixed(2)} ${baseCurrency}`;
+    document.getElementById('cartModal').style.display = 'block';
+}
+
+function removeItemFromCart(index) {
+    cart.splice(index, 1);
+    saveCart();
+    updateCartCount();
+    openCart(); // إعادة فتح السلة لتحديث العرض
+    showToast('تم حذف العنصر من السلة.', 'warning');
+}
+
+// ===== UTILITY FUNCTIONS (جديدة) =====
+
+function generateOrderId() {
+    // توليد رقم طلب فريد
+    return 'GC' + Date.now().toString().slice(-8) + Math.random().toString(36).substr(2, 4).toUpperCase();
+}
+
+function showOrderConfirmation(order) {
+    // عرض رسالة تأكيد الطلب
+    alert(`تم إتمام طلبك بنجاح!\n\nرقم الطلب: ${order.id}\nالمجموع: ${CONFIG.currency}${order.total.toFixed(2)}\n\nسيتم إرسال تفاصيل الطلب إلى بريدك الإلكتروني (${order.email || 'غير مُدخل'}).`);
+    
+    // لإعادة تحميل صفحة الطلبات (إذا كانت مفتوحة)
+    renderOrderHistory(); 
+}
+
+
+// ===== PAYMENT PROCESSING (النسخة النهائية مع إجبار الإيميل) =====
+function processPayment(event) {
+    // تأمين الحدث
+    if (!event) {
+        const button = document.getElementById('checkoutWhatsappBtn');
+        if (!button) return; 
+        event = { target: button };
+    }
+    
+    const button = event.target; 
+    
+    if (cart.length === 0) {
+        showToast('السلة فارغة. يرجى إضافة منتجات أولاً.', 'error');
+        return;
+    }
+    
+    const emailInput = document.getElementById('customerEmail');
+    const email = emailInput ? emailInput.value.trim() : '';
+
+    // 🛑 التحقق الإلزامي من الإيميل 🛑
+    if (!email) {
+        showToast('يرجى إدخال البريد الإلكتروني', 'error');
+        emailInput.focus();
+        return;
+    }
+    
+    // التحقق من صلاحية الإيميل
+    if (!email.includes('@')) {
+        showToast('الرجاء إدخال بريد إلكتروني صالح.', 'error');
+        emailInput.focus();
+        return;
+    }
+
+    // حفظ النص الأصلي وتفعيل سبينر التحميل
+    const originalText = button.textContent;
+    button.innerHTML = '<span class="loading"></span> جاري المعالجة...'; 
+    button.disabled = true;
+    
+    showToast('جاري معالجة الدفع...', 'info');
+
+    // محاكاة عملية الدفع (Simulation)
+    setTimeout(() => {
+        // محاكاة نجاح/فشل عشوائي (90% نجاح)
+        const isSuccess = Math.random() > 0.1;
+        const baseCurrency = cart.length > 0 ? cart[0].currency : CONFIG.currency;
+        const totalAmount = cart.reduce((sum, item) => sum + item.price, 0);
+
+        
+        if (isSuccess) {
+            const orderId = generateOrderId();
+            const order = {
+                id: orderId,
+                items: [...cart],
+                email: email,
+                total: totalAmount,
+                currency: baseCurrency,
+                date: new Date().toISOString(),
+                status: 'completed'
+            };
+            
+            // 1. حفظ في سجل الطلبات
+            orderHistory.unshift(order);
+            localStorage.setItem('abdoostoreOrders', JSON.stringify(orderHistory));
+
+            // 2. تفريغ السلة وتحديث العداد
+            cart = [];
+            saveCart();
+            updateCartCount();
+            
+            showToast(`تم الدفع بنجاح! رقم الطلب: ${orderId}`, 'success');
+            closeModal('cartModal');
+            
+            // 3. عرض تأكيد الطلب
+            setTimeout(() => {
+                showOrderConfirmation(order);
+            }, 500);
+        } else {
+            showToast('فشل في عملية الدفع. يرجى المحاولة مرة أخرى', 'error');
+        }
+        
+        // 4. إعادة الزر لوضعه الطبيعي
+        button.textContent = originalText;
+        button.disabled = false;
+        
+        // 5. إعادة تعيين حقل البريد
+        if (emailInput) emailInput.value = '';
+        
+    }, 2500); // وقت معالجة
+}
+        // ===== ORDER HISTORY (Updated to show correct currency) =====
+        function openOrderHistory() {
+            const historyDiv = document.getElementById('orderHistoryContent');
+            historyDiv.innerHTML = '';
+
+            if (orderHistory.length === 0) {
+                historyDiv.innerHTML = '<p style="text-align: center; color: var(--text-muted);">لا يوجد سجل طلبات حاليًا.</p>';
+            } else {
+                orderHistory.forEach(order => {
+                    const statusClass = order.status === 'مكتمل' ? 'status-completed' : 'status-pending';
+                    const itemsList = order.items.map(item => 
+                        // عرض العملة الخاصة بكل عنصر
+                        `<li>${item.gameName} ${item.packageType} - ${item.amount} (${item.price.toFixed(2)} ${item.currency})</li>`
+                    ).join('');
+
+                    const orderDiv = document.createElement('div');
+                    orderDiv.className = 'order-item';
+                    orderDiv.innerHTML = `
+                        <p><strong>الطلب رقم:</strong> <span class="order-id">#${order.id}</span></p>
+                        <p><strong>التاريخ:</strong> ${order.date}</p>
+                        <p><strong>المجموع:</strong> ${(parseFloat(order.total) || 0).toFixed(2)} ${order.currency || CONFIG.currency}</p>
+                        <p><strong>الحالة:</strong> <span class="order-status ${statusClass}">${order.status}</span></p>
+                        <details style="margin-top: 10px;">
+                            <summary>تفاصيل العناصر (${order.items.length})</summary>
+                            <ul style="list-style: none; padding-right: 0; font-size: 0.9rem;">
+                                ${itemsList}
+                            </ul>
+                        </details>
+                    `;
+                    historyDiv.appendChild(orderDiv);
+                });
+            }
+
+            document.getElementById('orderHistoryModal').style.display = 'block';
+        }
+
+        // ===== TOAST NOTIFICATIONS =====
+        function showToast(message, type = 'success') {
+            let toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10); 
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 4000);
+        }
+
+
+
+
+    </script>
+{% load static %} <link rel="manifest" href="{% static 'site.webmanifest' %}">
+<script src="{% static 'Login.js' %}"></script>
+</body>
+</html>
